@@ -1,0 +1,47 @@
+@model ScholarControlSystem.Models.course
+@{
+    ViewData["Title"] = "Editar Curso";
+}
+
+<h1 class="title is-4">Editar Curso</h1>
+
+<div class="box" style="max-width:500px">
+    <form asp-action="Edit" method="post">
+        <input type="hidden" asp-for="id" />
+        <div asp-validation-summary="ModelOnly" class="notification is-danger is-light"></div>
+
+        <div class="field">
+            <label class="label">Nombre</label>
+            <div class="control"><input asp-for="name" class="input" /></div>
+            <span asp-validation-for="name" class="help is-danger"></span>
+        </div>
+        <div class="field">
+            <label class="label">Descripción</label>
+            <div class="control"><textarea asp-for="description" class="textarea"></textarea></div>
+        </div>
+        <div class="field">
+            <label class="label">Profesor</label>
+            <div class="control">
+                <div class="select is-fullwidth">
+                    <select asp-for="professor_id" asp-items="ViewBag.Professors">
+                        <option value="">-- Seleccione un profesor --</option>
+                    </select>
+                </div>
+            </div>
+        </div>
+
+        <div class="buttons mt-4">
+            <button type="submit" class="button is-warning">Actualizar</button>
+            @if (User.IsInRole("Admin"))
+            {
+                <a asp-action="Index" class="button">Cancelar</a>
+            }
+            else
+            {
+                <a asp-action="MisCursos" class="button">Cancelar</a>
+            }
+        </div>
+    </form>
+</div>
+
+@section Scripts { <partial name="_ValidationScriptsPartial" /> }

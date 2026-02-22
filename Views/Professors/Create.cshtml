@@ -1,0 +1,39 @@
+@model ScholarControlSystem.Models.professor
+@{
+    ViewData["Title"] = "Nuevo Profesor";
+}
+
+<h1 class="title is-4">Nuevo Profesor</h1>
+
+<div class="box" style="max-width:500px">
+    <form asp-action="Create" method="post">
+        <div asp-validation-summary="ModelOnly" class="notification is-danger is-light"></div>
+
+        <div class="field">
+            <label class="label">Nombre</label>
+            <div class="control"><input asp-for="first_name" class="input" /></div>
+            <span asp-validation-for="first_name" class="help is-danger"></span>
+        </div>
+        <div class="field">
+            <label class="label">Apellido</label>
+            <div class="control"><input asp-for="last_name" class="input" /></div>
+            <span asp-validation-for="last_name" class="help is-danger"></span>
+        </div>
+        <div class="field">
+            <label class="label">Correo</label>
+            <div class="control"><input asp-for="email" class="input" type="email" /></div>
+            <span asp-validation-for="email" class="help is-danger"></span>
+        </div>
+        <div class="field">
+            <label class="label">Teléfono</label>
+            <div class="control"><input asp-for="phone" class="input" /></div>
+        </div>
+
+        <div class="buttons mt-4">
+            <button type="submit" class="button is-success">Guardar</button>
+            <a asp-action="Index" class="button">Cancelar</a>
+        </div>
+    </form>
+</div>
+
+@section Scripts { <partial name="_ValidationScriptsPartial" /> }

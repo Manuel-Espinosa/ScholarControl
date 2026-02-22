@@ -1,0 +1,39 @@
+@model IEnumerable<ScholarControlSystem.Models.grade>
+@{
+    ViewData["Title"] = "Mis Calificaciones";
+}
+
+<h1 class="title is-4"><span class="icon"><i class="fas fa-star"></i></span> Mis Calificaciones</h1>
+
+@if (ViewBag.Mensaje != null)
+{
+    <div class="notification is-warning">@ViewBag.Mensaje</div>
+}
+
+<div class="table-container">
+    <table class="table is-fullwidth is-striped is-hoverable">
+        <thead>
+            <tr>
+                <th>Curso</th>
+                <th>Profesor</th>
+                <th>Calificación</th>
+                <th>Fecha</th>
+            </tr>
+        </thead>
+        <tbody>
+            @foreach (var item in Model)
+            {
+                <tr>
+                    <td>@item.course.name</td>
+                    <td>@item.course.professor.first_name @item.course.professor.last_name</td>
+                    <td>
+                        <span class="tag @(item.grade1 >= 60 ? "is-success" : "is-danger") is-medium">
+                            @item.grade1.ToString("F2")
+                        </span>
+                    </td>
+                    <td>@item.date_assigned</td>
+                </tr>
+            }
+        </tbody>
+    </table>
+</div>

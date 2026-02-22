@@ -1,0 +1,55 @@
+@model IEnumerable<ScholarControlSystem.Models.grade>
+@{
+    ViewData["Title"] = "Calificaciones";
+}
+
+<div class="level">
+    <div class="level-left">
+        <h1 class="title is-4"><span class="icon"><i class="fas fa-star"></i></span> Calificaciones</h1>
+    </div>
+    <div class="level-right">
+        <a asp-action="Create" class="button is-success">
+            <span class="icon"><i class="fas fa-plus"></i></span>
+            <span>Nueva Calificación</span>
+        </a>
+    </div>
+</div>
+
+<div class="table-container">
+    <table class="table is-fullwidth is-striped is-hoverable">
+        <thead>
+            <tr>
+                <th>Estudiante</th>
+                <th>Curso</th>
+                <th>Profesor</th>
+                <th>Calificación</th>
+                <th>Fecha</th>
+                <th>Acciones</th>
+            </tr>
+        </thead>
+        <tbody>
+            @foreach (var item in Model)
+            {
+                <tr>
+                    <td>@item.student.first_name @item.student.last_name</td>
+                    <td>@item.course.name</td>
+                    <td>@item.course.professor.first_name @item.course.professor.last_name</td>
+                    <td>
+                        <span class="tag @(item.grade1 >= 60 ? "is-success" : "is-danger") is-medium">
+                            @item.grade1.ToString("F2")
+                        </span>
+                    </td>
+                    <td>@item.date_assigned</td>
+                    <td>
+                        <a asp-action="Details" asp-route-id="@item.id" class="button is-small is-info">Detalles</a>
+                        <a asp-action="Edit" asp-route-id="@item.id" class="button is-small is-warning">Editar</a>
+                        @if (User.IsInRole("Admin"))
+                        {
+                            <a asp-action="Delete" asp-route-id="@item.id" class="button is-small is-danger">Eliminar</a>
+                        }
+                    </td>
+                </tr>
+            }
+        </tbody>
+    </table>
+</div>

@@ -1,0 +1,36 @@
+@model IEnumerable<ScholarControlSystem.Models.course>
+@{
+    ViewData["Title"] = "Mis Cursos";
+}
+
+<h1 class="title is-4"><span class="icon"><i class="fas fa-book"></i></span> Mis Cursos</h1>
+
+@if (ViewBag.Mensaje != null)
+{
+    <div class="notification is-warning">@ViewBag.Mensaje</div>
+}
+
+<div class="table-container">
+    <table class="table is-fullwidth is-striped is-hoverable">
+        <thead>
+            <tr>
+                <th>Nombre</th>
+                <th>Descripción</th>
+                <th>Acciones</th>
+            </tr>
+        </thead>
+        <tbody>
+            @foreach (var item in Model)
+            {
+                <tr>
+                    <td>@item.name</td>
+                    <td>@item.description</td>
+                    <td>
+                        <a asp-action="Details" asp-route-id="@item.id" class="button is-small is-info">Detalles</a>
+                        <a asp-action="Edit" asp-route-id="@item.id" class="button is-small is-warning">Editar</a>
+                    </td>
+                </tr>
+            }
+        </tbody>
+    </table>
+</div>

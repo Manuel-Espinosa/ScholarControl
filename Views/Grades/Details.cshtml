@@ -1,0 +1,41 @@
+@model ScholarControlSystem.Models.grade
+@{
+    ViewData["Title"] = "Detalles de Calificación";
+}
+
+<h1 class="title is-4">Detalles de Calificación</h1>
+
+<div class="box">
+    <div class="field is-horizontal">
+        <div class="field-label"><label class="label">Estudiante</label></div>
+        <div class="field-body"><p>@Model.student.first_name @Model.student.last_name</p></div>
+    </div>
+    <div class="field is-horizontal">
+        <div class="field-label"><label class="label">Curso</label></div>
+        <div class="field-body"><p>@Model.course.name</p></div>
+    </div>
+    <div class="field is-horizontal">
+        <div class="field-label"><label class="label">Profesor</label></div>
+        <div class="field-body"><p>@Model.course.professor.first_name @Model.course.professor.last_name</p></div>
+    </div>
+    <div class="field is-horizontal">
+        <div class="field-label"><label class="label">Calificación</label></div>
+        <div class="field-body">
+            <span class="tag @(Model.grade1 >= 60 ? "is-success" : "is-danger") is-medium">
+                @Model.grade1.ToString("F2")
+            </span>
+        </div>
+    </div>
+    <div class="field is-horizontal">
+        <div class="field-label"><label class="label">Fecha</label></div>
+        <div class="field-body"><p>@Model.date_assigned</p></div>
+    </div>
+</div>
+
+<div class="buttons mt-4">
+    @if (User.IsInRole("Admin") || User.IsInRole("Professor"))
+    {
+        <a asp-action="Edit" asp-route-id="@Model.id" class="button is-warning">Editar</a>
+    }
+    <a asp-action="Index" class="button">Volver</a>
+</div>

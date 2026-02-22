@@ -1,0 +1,109 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>@ViewData["Title"] - Control Escolar</title>
+    <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/bulma@0.9.4/css/bulma.min.css" />
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css" />
+    <link rel="stylesheet" href="~/css/site.css" asp-append-version="true" />
+</head>
+<body>
+
+<nav class="navbar is-success" role="navigation" aria-label="main navigation">
+    <div class="navbar-brand">
+        <a class="navbar-item has-text-weight-bold" asp-controller="Home" asp-action="Index">
+            <span class="icon mr-2"><i class="fas fa-graduation-cap"></i></span>
+            Control Escolar
+        </a>
+        <a role="button" class="navbar-burger" aria-label="menu" aria-expanded="false" data-target="mainNav">
+            <span aria-hidden="true"></span>
+            <span aria-hidden="true"></span>
+            <span aria-hidden="true"></span>
+        </a>
+    </div>
+
+    <div id="mainNav" class="navbar-menu">
+        <div class="navbar-start">
+            @if (User.Identity?.IsAuthenticated == true)
+            {
+                @if (User.IsInRole("Admin"))
+                {
+                    <a class="navbar-item" asp-controller="Students" asp-action="Index">Estudiantes</a>
+                    <a class="navbar-item" asp-controller="Professors" asp-action="Index">Profesores</a>
+                    <a class="navbar-item" asp-controller="Courses" asp-action="Index">Cursos</a>
+                    <a class="navbar-item" asp-controller="Grades" asp-action="Index">Calificaciones</a>
+                }
+                @if (User.IsInRole("Professor"))
+                {
+                    <a class="navbar-item" asp-controller="Courses" asp-action="MisCursos">Mis Cursos</a>
+                    <a class="navbar-item" asp-controller="Grades" asp-action="Index">Calificaciones</a>
+                }
+                @if (User.IsInRole("Student"))
+                {
+                    <a class="navbar-item" asp-controller="Grades" asp-action="MisCalificaciones">Mis Calificaciones</a>
+                }
+            }
+        </div>
+
+        <div class="navbar-end">
+            <div class="navbar-item">
+                @if (User.Identity?.IsAuthenticated == true)
+                {
+                    <div class="buttons">
+                        <span class="button is-light is-static">
+                            <span class="icon"><i class="fas fa-user"></i></span>
+                            <span>@User.Identity.Name</span>
+                        </span>
+                        <form asp-controller="Account" asp-action="Logout" method="post" style="display:inline">
+                            <button type="submit" class="button is-light">
+                                <span class="icon"><i class="fas fa-sign-out-alt"></i></span>
+                                <span>Cerrar Sesión</span>
+                            </button>
+                        </form>
+                    </div>
+                }
+                else
+                {
+                    <div class="buttons">
+                        <a class="button is-light" asp-controller="Account" asp-action="Login">
+                            <span class="icon"><i class="fas fa-sign-in-alt"></i></span>
+                            <span>Iniciar Sesión</span>
+                        </a>
+                        <a class="button is-white" asp-controller="Account" asp-action="Register">
+                            <span class="icon"><i class="fas fa-user-plus"></i></span>
+                            <span>Registrarse</span>
+                        </a>
+                    </div>
+                }
+            </div>
+        </div>
+    </div>
+</nav>
+
+<main class="section">
+    <div class="container">
+        @RenderBody()
+    </div>
+</main>
+
+<footer class="footer py-4">
+    <div class="content has-text-centered">
+        <p>&copy; 2026 - Control Escolar</p>
+    </div>
+</footer>
+
+<script>
+    document.addEventListener('DOMContentLoaded', () => {
+        const burger = document.querySelector('.navbar-burger');
+        const menu = document.getElementById(burger.dataset.target);
+        burger.addEventListener('click', () => {
+            burger.classList.toggle('is-active');
+            menu.classList.toggle('is-active');
+        });
+    });
+</script>
+
+@await RenderSectionAsync("Scripts", required: false)
+</body>
+</html>

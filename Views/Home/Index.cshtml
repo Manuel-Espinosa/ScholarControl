@@ -1,0 +1,29 @@
+@{
+    ViewData["Title"] = "Inicio";
+}
+
+<div class="has-text-centered py-6">
+    <h1 class="title is-2">
+        <span class="icon mr-2"><i class="fas fa-graduation-cap"></i></span>
+        Control Escolar
+    </h1>
+    <p class="subtitle is-5">Sistema de gestión académica para profesores y estudiantes.</p>
+
+    @if (!User.Identity!.IsAuthenticated)
+    {
+        <div class="buttons is-centered mt-4">
+            <a asp-controller="Account" asp-action="Login" class="button is-success is-medium">
+                <span class="icon"><i class="fas fa-sign-in-alt"></i></span>
+                <span>Iniciar Sesión</span>
+            </a>
+            <a asp-controller="Account" asp-action="Register" class="button is-link is-medium">
+                <span class="icon"><i class="fas fa-user-plus"></i></span>
+                <span>Registrarse</span>
+            </a>
+        </div>
+    }
+    else
+    {
+        <p class="mt-4">Bienvenido/a, <strong>@User.Identity.Name</strong>. Usa el menú para navegar.</p>
+    }
+</div>

@@ -1,0 +1,25 @@
+@model ScholarControlSystem.Models.grade
+@{
+    ViewData["Title"] = "Eliminar Calificación";
+}
+
+<h1 class="title is-4">Eliminar Calificación</h1>
+
+<div class="notification is-warning is-light">
+    ¿Estás seguro de que deseas eliminar esta calificación?
+</div>
+
+<div class="box" style="max-width:400px">
+    <p><strong>Estudiante:</strong> @Model.student.first_name @Model.student.last_name</p>
+    <p><strong>Curso:</strong> @Model.course.name</p>
+    <p><strong>Calificación:</strong> @Model.grade1.ToString("F2")</p>
+    <p><strong>Fecha:</strong> @Model.date_assigned</p>
+</div>
+
+<form asp-action="Delete" method="post">
+    <input type="hidden" asp-for="id" />
+    <div class="buttons">
+        <button type="submit" class="button is-danger">Sí, Eliminar</button>
+        <a asp-action="Index" class="button">Cancelar</a>
+    </div>
+</form>

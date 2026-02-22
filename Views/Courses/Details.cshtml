@@ -1,0 +1,50 @@
+@model ScholarControlSystem.Models.course
+@{
+    ViewData["Title"] = "Detalles del Curso";
+}
+
+<h1 class="title is-4">Detalles del Curso</h1>
+
+<div class="box">
+    <div class="field is-horizontal">
+        <div class="field-label"><label class="label">Nombre</label></div>
+        <div class="field-body"><p>@Model.name</p></div>
+    </div>
+    <div class="field is-horizontal">
+        <div class="field-label"><label class="label">Descripción</label></div>
+        <div class="field-body"><p>@(Model.description ?? "-")</p></div>
+    </div>
+    <div class="field is-horizontal">
+        <div class="field-label"><label class="label">Profesor</label></div>
+        <div class="field-body"><p>@Model.professor.first_name @Model.professor.last_name</p></div>
+    </div>
+</div>
+
+<h2 class="subtitle is-5 mt-4">Calificaciones</h2>
+<div class="table-container">
+    <table class="table is-fullwidth is-striped">
+        <thead><tr><th>Estudiante</th><th>Calificación</th><th>Fecha</th></tr></thead>
+        <tbody>
+            @foreach (var g in Model.grades)
+            {
+                <tr>
+                    <td>@g.student.first_name @g.student.last_name</td>
+                    <td>@g.grade1.ToString("F2")</td>
+                    <td>@g.date_assigned</td>
+                </tr>
+            }
+        </tbody>
+    </table>
+</div>
+
+<div class="buttons mt-4">
+    <a asp-action="Edit" asp-route-id="@Model.id" class="button is-warning">Editar</a>
+    @if (User.IsInRole("Admin"))
+    {
+        <a asp-action="Index" class="button">Volver</a>
+    }
+    else
+    {
+        <a asp-action="MisCursos" class="button">Volver</a>
+    }
+</div>

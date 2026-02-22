@@ -1,0 +1,24 @@
+@model ScholarControlSystem.Models.course
+@{
+    ViewData["Title"] = "Eliminar Curso";
+}
+
+<h1 class="title is-4">Eliminar Curso</h1>
+
+<div class="notification is-warning is-light">
+    ¿Estás seguro de que deseas eliminar el curso <strong>@Model.name</strong>?
+    Esta acción también eliminará todas las calificaciones asociadas.
+</div>
+
+<div class="box" style="max-width:400px">
+    <p><strong>Descripción:</strong> @(Model.description ?? "-")</p>
+    <p><strong>Profesor:</strong> @Model.professor.first_name @Model.professor.last_name</p>
+</div>
+
+<form asp-action="Delete" method="post">
+    <input type="hidden" asp-for="id" />
+    <div class="buttons">
+        <button type="submit" class="button is-danger">Sí, Eliminar</button>
+        <a asp-action="Index" class="button">Cancelar</a>
+    </div>
+</form>

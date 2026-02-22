@@ -1,0 +1,100 @@
+@model RegisterViewModel
+@{
+    ViewData["Title"] = "Registrarse";
+}
+
+<section class="section">
+    <div class="container">
+        <div class="columns is-centered">
+            <div class="column is-5">
+                <div class="box">
+                    <h2 class="title is-4 has-text-centered">Crear Cuenta</h2>
+
+                    <form asp-action="Register" method="post">
+                        <div asp-validation-summary="ModelOnly" class="notification is-danger is-light"></div>
+
+                        <div class="columns">
+                            <div class="column">
+                                <div class="field">
+                                    <label asp-for="FirstName" class="label"></label>
+                                    <div class="control">
+                                        <input asp-for="FirstName" class="input" />
+                                    </div>
+                                    <span asp-validation-for="FirstName" class="help is-danger"></span>
+                                </div>
+                            </div>
+                            <div class="column">
+                                <div class="field">
+                                    <label asp-for="LastName" class="label"></label>
+                                    <div class="control">
+                                        <input asp-for="LastName" class="input" />
+                                    </div>
+                                    <span asp-validation-for="LastName" class="help is-danger"></span>
+                                </div>
+                            </div>
+                        </div>
+
+                        <div class="field">
+                            <label asp-for="Phone" class="label"></label>
+                            <div class="control">
+                                <input asp-for="Phone" class="input" placeholder="Opcional" />
+                            </div>
+                        </div>
+
+                        <div class="field">
+                            <label asp-for="Email" class="label"></label>
+                            <div class="control">
+                                <input asp-for="Email" class="input" type="email" placeholder="correo@ejemplo.com" />
+                            </div>
+                            <span asp-validation-for="Email" class="help is-danger"></span>
+                        </div>
+
+                        <div class="field">
+                            <label asp-for="Password" class="label"></label>
+                            <div class="control">
+                                <input asp-for="Password" class="input" type="password" />
+                            </div>
+                            <span asp-validation-for="Password" class="help is-danger"></span>
+                        </div>
+
+                        <div class="field">
+                            <label asp-for="ConfirmPassword" class="label"></label>
+                            <div class="control">
+                                <input asp-for="ConfirmPassword" class="input" type="password" />
+                            </div>
+                            <span asp-validation-for="ConfirmPassword" class="help is-danger"></span>
+                        </div>
+
+                        <div class="field">
+                            <label asp-for="Role" class="label"></label>
+                            <div class="control">
+                                <div class="select is-fullwidth">
+                                    <select asp-for="Role">
+                                        <option value="">-- Seleccione un rol --</option>
+                                        <option value="Professor">Profesor</option>
+                                        <option value="Student">Estudiante</option>
+                                    </select>
+                                </div>
+                            </div>
+                            <span asp-validation-for="Role" class="help is-danger"></span>
+                        </div>
+
+                        <div class="field">
+                            <div class="control">
+                                <button type="submit" class="button is-success is-fullwidth">Registrarse</button>
+                            </div>
+                        </div>
+
+                        <p class="has-text-centered">
+                            ¿Ya tienes cuenta? <a asp-action="Login">Iniciar Sesión</a>
+                        </p>
+                    </form>
+                </div>
+            </div>
+        </div>
+    </div>
+</section>
+
+@section Scripts {
+    <partial name="_ValidationScriptsPartial" />
+}
