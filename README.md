@@ -40,13 +40,77 @@ cd ScholarControlSystem
 dotnet restore
 ```
 
-3. Aplicar migraciones (crea las tablas de Identity en la base de datos existente):
+3. Crear la base de datos SQLite con el esquema inicial:
+
+```bash
+sqlite3 Data/data.db
+```
+
+Dentro del shell de SQLite, ejecutar el siguiente SQL y luego salir con `.quit`:
+
+```sql
+PRAGMA foreign_keys = ON;
+
+-- =========================
+-- TABLE: professors
+-- =========================
+CREATE TABLE professors (
+    id INTEGER PRIMARY KEY AUTOINCREMENT,
+    first_name TEXT NOT NULL,
+    last_name TEXT NOT NULL,
+    email TEXT UNIQUE NOT NULL,
+    phone TEXT
+);
+
+-- =========================
+-- TABLE: students
+-- =========================
+CREATE TABLE students (
+    id INTEGER PRIMARY KEY AUTOINCREMENT,
+    first_name TEXT NOT NULL,
+    last_name TEXT NOT NULL,
+    email TEXT UNIQUE NOT NULL,
+    phone TEXT
+);
+
+-- =========================
+-- TABLE: courses
+-- =========================
+CREATE TABLE courses (
+    id INTEGER PRIMARY KEY AUTOINCREMENT,
+    name TEXT NOT NULL,
+    description TEXT,
+    professor_id INTEGER NOT NULL,
+    FOREIGN KEY (professor_id) REFERENCES professors(id)
+        ON DELETE CASCADE
+        ON UPDATE CASCADE
+);
+
+-- =========================
+-- TABLE: grades
+-- =========================
+CREATE TABLE grades (
+    id INTEGER PRIMARY KEY AUTOINCREMENT,
+    student_id INTEGER NOT NULL,
+    course_id INTEGER NOT NULL,
+    grade REAL NOT NULL CHECK (grade >= 0 AND grade <= 100),
+    date_assigned TEXT DEFAULT CURRENT_TIMESTAMP,
+    FOREIGN KEY (student_id) REFERENCES students(id)
+        ON DELETE CASCADE
+        ON UPDATE CASCADE,
+    FOREIGN KEY (course_id) REFERENCES courses(id)
+        ON DELETE CASCADE
+        ON UPDATE CASCADE
+);
+```
+
+4. Aplicar migraciones (crea las tablas de Identity en la base de datos existente):
 
 ```bash
 dotnet ef database update
 ```
 
-4. Ejecutar la aplicación:
+5. Ejecutar la aplicación:
 
 ```bash
 dotnet run
