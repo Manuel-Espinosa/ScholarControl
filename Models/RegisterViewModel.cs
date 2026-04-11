@@ -35,4 +35,7 @@ public class RegisterViewModel
 
     [Display(Name = "Teléfono")]
     public string? Phone { get; set; }
+
+    [Display(Name = "País")]
+    public string? Country { get; set; }
 }

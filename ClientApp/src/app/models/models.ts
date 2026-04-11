@@ -4,6 +4,7 @@ export interface Student {
   last_name: string;
   email: string;
   phone?: string;
+  country?: string;
   grades?: Grade[];
 }
 
@@ -13,6 +14,7 @@ export interface Professor {
   last_name: string;
   email: string;
   phone?: string;
+  country?: string;
   courses?: Course[];
 }
 
@@ -55,4 +57,5 @@ export interface RegisterRequest {
   firstName: string;
   lastName: string;
   phone?: string;
+  country?: string;
 }

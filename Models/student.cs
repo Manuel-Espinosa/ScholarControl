@@ -15,5 +15,7 @@ public partial class student
 
     public string? phone { get; set; }
 
+    public string? country { get; set; }
+
     public virtual ICollection<grade> grades { get; set; } = new List<grade>();
 }

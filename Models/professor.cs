@@ -15,5 +15,7 @@ public partial class professor
 
     public string? phone { get; set; }
 
+    public string? country { get; set; }
+
     public virtual ICollection<course> courses { get; set; } = new List<course>();
 }

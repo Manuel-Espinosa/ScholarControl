@@ -2,7 +2,7 @@ import { Component, OnInit } from '@angular/core';
 import { FormsModule } from '@angular/forms';
 import { ActivatedRoute, Router, RouterLink } from '@angular/router';
 import { Observable } from 'rxjs';
-import { ApiService } from '../../services/api.service';
+import { ApiService, Country } from '../../services/api.service';
 import { Student } from '../../models/models';
 
 @Component({
@@ -39,6 +39,21 @@ import { Student } from '../../models/models';
               <label class="form-label">Teléfono</label>
               <input class="form-input" type="text" name="phone" [(ngModel)]="form.phone" />
             </div>
+            <div>
+              <label class="form-label">País</label>
+              @if (loadingCountries) {
+                <div class="form-input text-gray-400 flex items-center gap-2">
+                  <i class="fas fa-spinner fa-spin"></i> Cargando países...
+                </div>
+              } @else {
+                <select class="form-input" name="country" [(ngModel)]="form.country">
+                  <option value="">-- Selecciona un país --</option>
+                  @for (c of countries; track c.code) {
+                    <option [value]="c.name">{{ c.flag }} {{ c.name }}</option>
+                  }
+                </select>
+              }
+            </div>
 
             <div class="flex gap-2 pt-2">
               <button class="btn btn-success" type="submit" [disabled]="loading">
@@ -54,21 +69,28 @@ import { Student } from '../../models/models';
   `
 })
 export class StudentFormComponent implements OnInit {
-  form: Partial<Student> = { first_name: '', last_name: '', email: '', phone: '' };
+  form: Partial<Student> = { first_name: '', last_name: '', email: '', phone: '', country: '' };
+  countries: Country[] = [];
   isEdit = false;
   loading = false;
+  loadingCountries = true;
   error = '';
   private id?: number;
 
   constructor(private route: ActivatedRoute, private router: Router, private api: ApiService) {}
 
   ngOnInit() {
+    this.api.getCountries().subscribe({
+      next: c => { this.countries = c; this.loadingCountries = false; },
+      error: () => this.loadingCountries = false
+    });
+
     const idParam = this.route.snapshot.paramMap.get('id');
     if (idParam) {
       this.isEdit = true;
       this.id = Number(idParam);
       this.api.getStudent(this.id).subscribe(s => {
-        this.form = { first_name: s.first_name, last_name: s.last_name, email: s.email, phone: s.phone };
+        this.form = { first_name: s.first_name, last_name: s.last_name, email: s.email, phone: s.phone, country: s.country };
       });
     }
   }

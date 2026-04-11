@@ -28,6 +28,9 @@ import { Student } from '../../models/models';
         <div class="card">
           <p class="text-sm text-gray-700"><i class="fas fa-envelope mr-2 text-gray-400"></i><strong>Correo:</strong> {{ student.email }}</p>
           <p class="text-sm text-gray-700 mt-3"><i class="fas fa-phone mr-2 text-gray-400"></i><strong>Teléfono:</strong> {{ student.phone || '—' }}</p>
+          @if (student.country) {
+            <p class="text-sm text-gray-700 mt-3"><i class="fas fa-globe mr-2 text-gray-400"></i><strong>País:</strong> {{ student.country }}</p>
+          }
         </div>
         <div class="card md:col-span-2 p-0 overflow-x-auto">
           <div class="px-6 py-4 border-b">

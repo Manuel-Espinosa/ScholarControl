@@ -1,7 +1,8 @@
-import { Component } from '@angular/core';
+import { Component, OnInit } from '@angular/core';
 import { FormsModule } from '@angular/forms';
 import { Router, RouterLink } from '@angular/router';
 import { AuthService } from '../../services/auth.service';
+import { ApiService, Country } from '../../services/api.service';
 
 @Component({
   selector: 'app-register',
@@ -42,6 +43,22 @@ import { AuthService } from '../../services/auth.service';
             </div>
 
             <div>
+              <label class="form-label">País</label>
+              @if (loadingCountries) {
+                <div class="form-input text-gray-400 flex items-center gap-2">
+                  <i class="fas fa-spinner fa-spin"></i> Cargando países...
+                </div>
+              } @else {
+                <select class="form-input" name="country" [(ngModel)]="form.country">
+                  <option value="">-- Selecciona un país --</option>
+                  @for (c of countries; track c.code) {
+                    <option [value]="c.name">{{ c.flag }} {{ c.name }}</option>
+                  }
+                </select>
+              }
+            </div>
+
+            <div>
               <label class="form-label">Contraseña</label>
               <input class="form-input" type="password" name="password" [(ngModel)]="form.password" required />
             </div>
@@ -74,12 +91,21 @@ import { AuthService } from '../../services/auth.service';
     </div>
   `
 })
-export class RegisterComponent {
-  form = { email: '', password: '', confirmPassword: '', role: '', firstName: '', lastName: '', phone: '' };
+export class RegisterComponent implements OnInit {
+  form = { email: '', password: '', confirmPassword: '', role: '', firstName: '', lastName: '', phone: '', country: '' };
+  countries: Country[] = [];
   error = '';
   loading = false;
+  loadingCountries = true;
 
-  constructor(private auth: AuthService, private router: Router) {}
+  constructor(private auth: AuthService, private router: Router, private api: ApiService) {}
+
+  ngOnInit() {
+    this.api.getCountries().subscribe({
+      next: c => { this.countries = c; this.loadingCountries = false; },
+      error: () => this.loadingCountries = false
+    });
+  }
 
   onSubmit() {
     this.error = '';

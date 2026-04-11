@@ -74,9 +74,9 @@ public class AccountApiController : ControllerBase
         await _userManager.AddToRoleAsync(user, model.Role);
 
         if (model.Role == "Professor")
-            _context.professors.Add(new professor { first_name = model.FirstName, last_name = model.LastName, email = model.Email, phone = model.Phone });
+            _context.professors.Add(new professor { first_name = model.FirstName, last_name = model.LastName, email = model.Email, phone = model.Phone, country = model.Country });
         else
-            _context.students.Add(new student { first_name = model.FirstName, last_name = model.LastName, email = model.Email, phone = model.Phone });
+            _context.students.Add(new student { first_name = model.FirstName, last_name = model.LastName, email = model.Email, phone = model.Phone, country = model.Country });
 
         await _context.SaveChangesAsync();
         await _signInManager.SignInAsync(user, isPersistent: false);

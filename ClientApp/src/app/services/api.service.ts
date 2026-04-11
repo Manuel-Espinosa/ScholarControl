@@ -1,11 +1,34 @@
 import { Injectable } from '@angular/core';
 import { HttpClient } from '@angular/common/http';
 import { Observable } from 'rxjs';
+import { map } from 'rxjs/operators';
 import { Student, Professor, Course, Grade } from '../models/models';
+
+export interface Country {
+  name: string;
+  code: string;
+  flag: string;
+}
 
 @Injectable({ providedIn: 'root' })
 export class ApiService {
   constructor(private http: HttpClient) {}
+
+  getCountries(): Observable<Country[]> {
+    return this.http
+      .get<any[]>('https://restcountries.com/v3.1/all?fields=name,cca2,flag')
+      .pipe(
+        map(list =>
+          list
+            .map(c => ({
+              name: c.name.common as string,
+              code: c.cca2 as string,
+              flag: c.flag as string,
+            }))
+            .sort((a, b) => a.name.localeCompare(b.name))
+        )
+      );
+  }
 
   // Students
   getStudents(): Observable<Student[]> {

@@ -268,6 +268,9 @@ namespace ScholarControlSystem.Migrations
                         .ValueGeneratedOnAdd()
                         .HasColumnType("INTEGER");
 
+                    b.Property<string>("country")
+                        .HasColumnType("TEXT");
+
                     b.Property<string>("email")
                         .IsRequired()
                         .HasColumnType("TEXT");
@@ -296,6 +299,9 @@ namespace ScholarControlSystem.Migrations
                     b.Property<int>("id")
                         .ValueGeneratedOnAdd()
                         .HasColumnType("INTEGER");
+
+                    b.Property<string>("country")
+                        .HasColumnType("TEXT");
 
                     b.Property<string>("email")
                         .IsRequired()
