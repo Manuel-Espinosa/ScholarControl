@@ -1,5 +1,6 @@
-﻿using System;
+using System;
 using System.Collections.Generic;
+using Microsoft.AspNetCore.Mvc.ModelBinding.Validation;
 
 namespace ScholarControlSystem.Models;
 
@@ -15,7 +16,9 @@ public partial class grade
 
     public string? date_assigned { get; set; }
 
+    [ValidateNever]
     public virtual course course { get; set; } = null!;
 
+    [ValidateNever]
     public virtual student student { get; set; } = null!;
 }
