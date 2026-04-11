@@ -11,39 +11,33 @@ import { Grade } from '../../models/models';
   imports: [CommonModule, RouterLink],
   template: `
     @if (loading) {
-      <div class="has-text-centered"><span class="icon"><i class="fas fa-spinner fa-spin fa-2x"></i></span></div>
+      <div class="text-center py-12 text-gray-400"><i class="fas fa-spinner fa-spin fa-2x"></i></div>
     } @else if (grade) {
-      <div class="level">
-        <div class="level-left">
-          <h1 class="title">
-            <span class="icon mr-2"><i class="fas fa-star"></i></span>
-            Detalle de Calificación
-          </h1>
-        </div>
-        <div class="level-right">
-          <div class="buttons">
-            @if (auth.hasRole('Admin') || auth.hasRole('Professor')) {
-              <a class="button is-warning" [routerLink]="['/calificaciones', grade.id, 'editar']">
-                <span class="icon"><i class="fas fa-edit"></i></span><span>Editar</span>
-              </a>
-            }
-            <a class="button is-light" [routerLink]="auth.hasRole('Student') ? '/mis-calificaciones' : '/calificaciones'">
-              <span class="icon"><i class="fas fa-arrow-left"></i></span><span>Volver</span>
+      <div class="page-header">
+        <h1 class="page-title"><i class="fas fa-star text-green-600"></i> Detalle de Calificación</h1>
+        <div class="flex gap-2">
+          @if (auth.hasRole('Admin') || auth.hasRole('Professor')) {
+            <a class="btn btn-warning" [routerLink]="['/calificaciones', grade.id, 'editar']">
+              <i class="fas fa-edit"></i> Editar
             </a>
-          </div>
+          }
+          <a class="btn btn-light" [routerLink]="auth.hasRole('Student') ? '/mis-calificaciones' : '/calificaciones'">
+            <i class="fas fa-arrow-left"></i> Volver
+          </a>
         </div>
       </div>
 
-      <div class="box" style="max-width: 500px">
-        <p><strong>Estudiante:</strong> {{ grade.student?.first_name }} {{ grade.student?.last_name }}</p>
-        <p class="mt-2"><strong>Curso:</strong> {{ grade.course?.name }}</p>
-        <p class="mt-2"><strong>Profesor:</strong> {{ grade.course?.professor?.first_name }} {{ grade.course?.professor?.last_name }}</p>
-        <p class="mt-2"><strong>Calificación:</strong>
-          <span class="tag is-medium ml-2" [class.is-success]="grade.grade1 >= 60" [class.is-danger]="grade.grade1 < 60">
+      <div class="card max-w-lg flex flex-col gap-3">
+        <p class="text-sm text-gray-700"><strong>Estudiante:</strong> {{ grade.student?.first_name }} {{ grade.student?.last_name }}</p>
+        <p class="text-sm text-gray-700"><strong>Curso:</strong> {{ grade.course?.name }}</p>
+        <p class="text-sm text-gray-700"><strong>Profesor:</strong> {{ grade.course?.professor?.first_name }} {{ grade.course?.professor?.last_name }}</p>
+        <p class="text-sm text-gray-700 flex items-center gap-2">
+          <strong>Calificación:</strong>
+          <span class="badge" [class.badge-pass]="grade.grade1 >= 60" [class.badge-fail]="grade.grade1 < 60">
             {{ grade.grade1 }}
           </span>
         </p>
-        <p class="mt-2"><strong>Fecha:</strong> {{ grade.date_assigned | date:'dd/MM/yyyy' }}</p>
+        <p class="text-sm text-gray-700"><strong>Fecha:</strong> {{ grade.date_assigned | date:'dd/MM/yyyy' }}</p>
       </div>
     }
   `

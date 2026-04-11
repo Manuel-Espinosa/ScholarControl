@@ -7,88 +7,65 @@ import { AuthService } from '../../services/auth.service';
   standalone: true,
   imports: [RouterLink],
   template: `
-    <section class="hero is-success is-small">
-      <div class="hero-body" style="padding: 1.5rem 2rem;">
-        <p class="title is-4">
-          <span class="icon mr-2"><i class="fas fa-graduation-cap"></i></span>
-          Control Escolar
-        </p>
-        <p class="subtitle is-6">Sistema de gestión académica</p>
-      </div>
-    </section>
+    <div class="bg-green-600 text-white rounded-lg px-6 py-5 mb-8">
+      <h1 class="text-xl font-bold flex items-center gap-2">
+        <i class="fas fa-graduation-cap"></i> Control Escolar
+      </h1>
+      <p class="text-green-100 text-sm mt-1">Sistema de gestión académica</p>
+    </div>
 
-    <section class="section">
-      <div class="container">
-        @if (!auth.isAuthenticated()) {
-          <div class="columns is-centered">
-            <div class="column is-half has-text-centered">
-              <p class="mb-5">Inicia sesión para acceder al sistema.</p>
-              <div class="buttons is-centered">
-                <a class="button is-success is-medium" routerLink="/login">
-                  <span class="icon"><i class="fas fa-sign-in-alt"></i></span>
-                  <span>Iniciar Sesión</span>
-                </a>
-                <a class="button is-light is-medium" routerLink="/register">
-                  <span class="icon"><i class="fas fa-user-plus"></i></span>
-                  <span>Registrarse</span>
-                </a>
-              </div>
-            </div>
+    @if (!auth.isAuthenticated()) {
+      <div class="flex justify-center">
+        <div class="text-center max-w-sm">
+          <p class="text-gray-600 mb-6">Inicia sesión para acceder al sistema.</p>
+          <div class="flex gap-3 justify-center">
+            <a class="btn btn-success" routerLink="/login">
+              <i class="fas fa-sign-in-alt"></i> Iniciar Sesión
+            </a>
+            <a class="btn btn-light" routerLink="/register">
+              <i class="fas fa-user-plus"></i> Registrarse
+            </a>
           </div>
-        } @else {
-          <div class="columns is-multiline is-centered">
-            @if (auth.hasRole('Admin')) {
-              <div class="column is-one-quarter">
-                <a class="box has-text-centered" routerLink="/estudiantes">
-                  <span class="icon is-large has-text-success"><i class="fas fa-users fa-2x"></i></span>
-                  <p class="mt-2 has-text-weight-semibold">Estudiantes</p>
-                </a>
-              </div>
-              <div class="column is-one-quarter">
-                <a class="box has-text-centered" routerLink="/profesores">
-                  <span class="icon is-large has-text-success"><i class="fas fa-chalkboard-teacher fa-2x"></i></span>
-                  <p class="mt-2 has-text-weight-semibold">Profesores</p>
-                </a>
-              </div>
-              <div class="column is-one-quarter">
-                <a class="box has-text-centered" routerLink="/cursos">
-                  <span class="icon is-large has-text-success"><i class="fas fa-book fa-2x"></i></span>
-                  <p class="mt-2 has-text-weight-semibold">Cursos</p>
-                </a>
-              </div>
-              <div class="column is-one-quarter">
-                <a class="box has-text-centered" routerLink="/calificaciones">
-                  <span class="icon is-large has-text-success"><i class="fas fa-star fa-2x"></i></span>
-                  <p class="mt-2 has-text-weight-semibold">Calificaciones</p>
-                </a>
-              </div>
-            }
-            @if (auth.hasRole('Professor')) {
-              <div class="column is-one-third">
-                <a class="box has-text-centered" routerLink="/mis-cursos">
-                  <span class="icon is-large has-text-success"><i class="fas fa-book fa-2x"></i></span>
-                  <p class="mt-2 has-text-weight-semibold">Mis Cursos</p>
-                </a>
-              </div>
-              <div class="column is-one-third">
-                <a class="box has-text-centered" routerLink="/calificaciones">
-                  <span class="icon is-large has-text-success"><i class="fas fa-star fa-2x"></i></span>
-                  <p class="mt-2 has-text-weight-semibold">Calificaciones</p>
-                </a>
-              </div>
-            }
-            @if (auth.hasRole('Student')) {
-              <div class="column is-one-third">
-                <a class="box has-text-centered" routerLink="/mis-calificaciones">
-                  <span class="icon is-large has-text-success"><i class="fas fa-star fa-2x"></i></span>
-                  <p class="mt-2 has-text-weight-semibold">Mis Calificaciones</p>
-                </a>
-              </div>
-            }
-          </div>
+        </div>
+      </div>
+    } @else {
+      <div class="grid grid-cols-2 md:grid-cols-4 gap-4">
+        @if (auth.hasRole('Admin')) {
+          <a class="card text-center hover:shadow-lg transition-shadow" routerLink="/estudiantes">
+            <i class="fas fa-users fa-2x text-green-600"></i>
+            <p class="mt-3 font-semibold text-gray-700">Estudiantes</p>
+          </a>
+          <a class="card text-center hover:shadow-lg transition-shadow" routerLink="/profesores">
+            <i class="fas fa-chalkboard-teacher fa-2x text-green-600"></i>
+            <p class="mt-3 font-semibold text-gray-700">Profesores</p>
+          </a>
+          <a class="card text-center hover:shadow-lg transition-shadow" routerLink="/cursos">
+            <i class="fas fa-book fa-2x text-green-600"></i>
+            <p class="mt-3 font-semibold text-gray-700">Cursos</p>
+          </a>
+          <a class="card text-center hover:shadow-lg transition-shadow" routerLink="/calificaciones">
+            <i class="fas fa-star fa-2x text-green-600"></i>
+            <p class="mt-3 font-semibold text-gray-700">Calificaciones</p>
+          </a>
+        }
+        @if (auth.hasRole('Professor')) {
+          <a class="card text-center hover:shadow-lg transition-shadow" routerLink="/mis-cursos">
+            <i class="fas fa-book fa-2x text-green-600"></i>
+            <p class="mt-3 font-semibold text-gray-700">Mis Cursos</p>
+          </a>
+          <a class="card text-center hover:shadow-lg transition-shadow" routerLink="/calificaciones">
+            <i class="fas fa-star fa-2x text-green-600"></i>
+            <p class="mt-3 font-semibold text-gray-700">Calificaciones</p>
+          </a>
+        }
+        @if (auth.hasRole('Student')) {
+          <a class="card text-center hover:shadow-lg transition-shadow" routerLink="/mis-calificaciones">
+            <i class="fas fa-star fa-2x text-green-600"></i>
+            <p class="mt-3 font-semibold text-gray-700">Mis Calificaciones</p>
+          </a>
         }
       </div>
-    </section>
+    }
   `
 })
 export class HomeComponent {

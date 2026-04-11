@@ -10,53 +10,44 @@ import { Student } from '../../models/models';
   imports: [CommonModule, RouterLink],
   template: `
     @if (loading) {
-      <div class="has-text-centered"><span class="icon"><i class="fas fa-spinner fa-spin fa-2x"></i></span></div>
+      <div class="text-center py-12 text-gray-400"><i class="fas fa-spinner fa-spin fa-2x"></i></div>
     } @else if (student) {
-      <div class="level">
-        <div class="level-left">
-          <h1 class="title">
-            <span class="icon mr-2"><i class="fas fa-user"></i></span>
-            {{ student.first_name }} {{ student.last_name }}
-          </h1>
-        </div>
-        <div class="level-right">
-          <div class="buttons">
-            <a class="button is-warning" [routerLink]="['/estudiantes', student.id, 'editar']">
-              <span class="icon"><i class="fas fa-edit"></i></span><span>Editar</span>
-            </a>
-            <a class="button is-light" routerLink="/estudiantes">
-              <span class="icon"><i class="fas fa-arrow-left"></i></span><span>Volver</span>
-            </a>
-          </div>
+      <div class="page-header">
+        <h1 class="page-title"><i class="fas fa-user text-green-600"></i> {{ student.first_name }} {{ student.last_name }}</h1>
+        <div class="flex gap-2">
+          <a class="btn btn-warning" [routerLink]="['/estudiantes', student.id, 'editar']">
+            <i class="fas fa-edit"></i> Editar
+          </a>
+          <a class="btn btn-light" routerLink="/estudiantes">
+            <i class="fas fa-arrow-left"></i> Volver
+          </a>
         </div>
       </div>
 
-      <div class="columns">
-        <div class="column is-4">
-          <div class="box">
-            <p><strong><i class="fas fa-envelope mr-2"></i>Correo:</strong> {{ student.email }}</p>
-            <p class="mt-2"><strong><i class="fas fa-phone mr-2"></i>Teléfono:</strong> {{ student.phone || '—' }}</p>
-          </div>
+      <div class="grid md:grid-cols-3 gap-6">
+        <div class="card">
+          <p class="text-sm text-gray-700"><i class="fas fa-envelope mr-2 text-gray-400"></i><strong>Correo:</strong> {{ student.email }}</p>
+          <p class="text-sm text-gray-700 mt-3"><i class="fas fa-phone mr-2 text-gray-400"></i><strong>Teléfono:</strong> {{ student.phone || '—' }}</p>
         </div>
-        <div class="column">
-          <h2 class="subtitle"><strong>Calificaciones</strong></h2>
-          <table class="table is-fullwidth is-striped">
-            <thead>
-              <tr><th>Curso</th><th>Calificación</th><th>Fecha</th></tr>
-            </thead>
+        <div class="card md:col-span-2 p-0 overflow-x-auto">
+          <div class="px-6 py-4 border-b">
+            <h2 class="font-semibold text-gray-800">Calificaciones</h2>
+          </div>
+          <table class="data-table">
+            <thead><tr><th>Curso</th><th>Calificación</th><th>Fecha</th></tr></thead>
             <tbody>
               @for (g of student.grades; track g.id) {
                 <tr>
                   <td>{{ g.course?.name }}</td>
                   <td>
-                    <span class="tag" [class.is-success]="g.grade1 >= 60" [class.is-danger]="g.grade1 < 60">
+                    <span class="badge" [class.badge-pass]="g.grade1 >= 60" [class.badge-fail]="g.grade1 < 60">
                       {{ g.grade1 }}
                     </span>
                   </td>
                   <td>{{ g.date_assigned | date:'dd/MM/yyyy' }}</td>
                 </tr>
               } @empty {
-                <tr><td colspan="3" class="has-text-centered">Sin calificaciones.</td></tr>
+                <tr><td colspan="3" class="text-center text-gray-400 py-4">Sin calificaciones.</td></tr>
               }
             </tbody>
           </table>

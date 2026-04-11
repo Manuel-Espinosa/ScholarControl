@@ -10,27 +10,20 @@ import { Course } from '../../models/models';
   standalone: true,
   imports: [CommonModule, RouterLink],
   template: `
-    <div class="level">
-      <div class="level-left">
-        <h1 class="title">
-          <span class="icon mr-2"><i class="fas fa-book"></i></span>
-          Cursos
-        </h1>
-      </div>
-      <div class="level-right">
-        @if (auth.hasRole('Admin')) {
-          <a class="button is-success" routerLink="/cursos/nuevo">
-            <span class="icon"><i class="fas fa-plus"></i></span><span>Nuevo Curso</span>
-          </a>
-        }
-      </div>
+    <div class="page-header">
+      <h1 class="page-title"><i class="fas fa-book text-green-600"></i> Cursos</h1>
+      @if (auth.hasRole('Admin')) {
+        <a class="btn btn-success" routerLink="/cursos/nuevo">
+          <i class="fas fa-plus"></i> Nuevo Curso
+        </a>
+      }
     </div>
 
     @if (loading) {
-      <div class="has-text-centered"><span class="icon"><i class="fas fa-spinner fa-spin fa-2x"></i></span></div>
+      <div class="text-center py-12 text-gray-400"><i class="fas fa-spinner fa-spin fa-2x"></i></div>
     } @else {
-      <div class="table-container">
-        <table class="table is-fullwidth is-striped is-hoverable">
+      <div class="card overflow-x-auto p-0">
+        <table class="data-table">
           <thead>
             <tr><th>Nombre</th><th>Descripción</th><th>Profesor</th><th>Acciones</th></tr>
           </thead>
@@ -41,23 +34,23 @@ import { Course } from '../../models/models';
                 <td>{{ c.description || '—' }}</td>
                 <td>{{ c.professor?.first_name }} {{ c.professor?.last_name }}</td>
                 <td>
-                  <div class="buttons are-small">
-                    <a class="button is-info" [routerLink]="['/cursos', c.id]">
-                      <span class="icon"><i class="fas fa-eye"></i></span>
+                  <div class="flex gap-1">
+                    <a class="btn btn-info btn-sm" [routerLink]="['/cursos', c.id]">
+                      <i class="fas fa-eye"></i>
                     </a>
-                    <a class="button is-warning" [routerLink]="['/cursos', c.id, 'editar']">
-                      <span class="icon"><i class="fas fa-edit"></i></span>
+                    <a class="btn btn-warning btn-sm" [routerLink]="['/cursos', c.id, 'editar']">
+                      <i class="fas fa-edit"></i>
                     </a>
                     @if (auth.hasRole('Admin')) {
-                      <button class="button is-danger" (click)="confirmDelete(c)">
-                        <span class="icon"><i class="fas fa-trash"></i></span>
+                      <button class="btn btn-danger btn-sm" (click)="confirmDelete(c)">
+                        <i class="fas fa-trash"></i>
                       </button>
                     }
                   </div>
                 </td>
               </tr>
             } @empty {
-              <tr><td colspan="4" class="has-text-centered">No hay cursos registrados.</td></tr>
+              <tr><td colspan="4" class="text-center text-gray-400 py-6">No hay cursos registrados.</td></tr>
             }
           </tbody>
         </table>
@@ -65,20 +58,22 @@ import { Course } from '../../models/models';
     }
 
     @if (deleteTarget) {
-      <div class="modal is-active">
-        <div class="modal-background" (click)="deleteTarget = null"></div>
-        <div class="modal-card">
-          <header class="modal-card-head">
-            <p class="modal-card-title">Confirmar Eliminación</p>
-            <button class="delete" (click)="deleteTarget = null"></button>
-          </header>
-          <section class="modal-card-body">
+      <div class="fixed inset-0 z-50 flex items-center justify-center">
+        <div class="fixed inset-0 bg-black/50" (click)="deleteTarget = null"></div>
+        <div class="relative bg-white rounded-lg shadow-xl max-w-md w-full mx-4">
+          <div class="flex items-center justify-between px-6 py-4 border-b">
+            <h3 class="text-lg font-semibold text-gray-900">Confirmar Eliminación</h3>
+            <button class="text-gray-400 hover:text-gray-600" (click)="deleteTarget = null">
+              <i class="fas fa-times"></i>
+            </button>
+          </div>
+          <div class="px-6 py-4 text-gray-700">
             ¿Eliminar el curso <strong>{{ deleteTarget.name }}</strong>?
-          </section>
-          <footer class="modal-card-foot">
-            <button class="button is-danger" (click)="doDelete()">Eliminar</button>
-            <button class="button" (click)="deleteTarget = null">Cancelar</button>
-          </footer>
+          </div>
+          <div class="flex gap-2 px-6 py-4 border-t justify-end">
+            <button class="btn btn-danger" (click)="doDelete()">Eliminar</button>
+            <button class="btn btn-light" (click)="deleteTarget = null">Cancelar</button>
+          </div>
         </div>
       </div>
     }

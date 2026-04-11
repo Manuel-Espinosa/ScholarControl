@@ -9,20 +9,17 @@ import { Course } from '../../models/models';
   standalone: true,
   imports: [CommonModule, RouterLink],
   template: `
-    <h1 class="title">
-      <span class="icon mr-2"><i class="fas fa-book"></i></span>
-      Mis Cursos
-    </h1>
+    <h1 class="page-title mb-6"><i class="fas fa-book text-green-600"></i> Mis Cursos</h1>
 
     @if (mensaje) {
-      <div class="notification is-warning is-light">{{ mensaje }}</div>
+      <div class="alert-warning">{{ mensaje }}</div>
     }
 
     @if (loading) {
-      <div class="has-text-centered"><span class="icon"><i class="fas fa-spinner fa-spin fa-2x"></i></span></div>
+      <div class="text-center py-12 text-gray-400"><i class="fas fa-spinner fa-spin fa-2x"></i></div>
     } @else {
-      <div class="table-container">
-        <table class="table is-fullwidth is-striped is-hoverable">
+      <div class="card overflow-x-auto p-0">
+        <table class="data-table">
           <thead>
             <tr><th>Nombre</th><th>Descripción</th><th>Acciones</th></tr>
           </thead>
@@ -32,18 +29,18 @@ import { Course } from '../../models/models';
                 <td>{{ c.name }}</td>
                 <td>{{ c.description || '—' }}</td>
                 <td>
-                  <div class="buttons are-small">
-                    <a class="button is-info" [routerLink]="['/cursos', c.id]">
-                      <span class="icon"><i class="fas fa-eye"></i></span>
+                  <div class="flex gap-1">
+                    <a class="btn btn-info btn-sm" [routerLink]="['/cursos', c.id]">
+                      <i class="fas fa-eye"></i>
                     </a>
-                    <a class="button is-warning" [routerLink]="['/cursos', c.id, 'editar']">
-                      <span class="icon"><i class="fas fa-edit"></i></span>
+                    <a class="btn btn-warning btn-sm" [routerLink]="['/cursos', c.id, 'editar']">
+                      <i class="fas fa-edit"></i>
                     </a>
                   </div>
                 </td>
               </tr>
             } @empty {
-              <tr><td colspan="3" class="has-text-centered">No tienes cursos asignados.</td></tr>
+              <tr><td colspan="3" class="text-center text-gray-400 py-6">No tienes cursos asignados.</td></tr>
             }
           </tbody>
         </table>

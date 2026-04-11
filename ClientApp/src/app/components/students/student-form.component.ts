@@ -10,48 +10,42 @@ import { Student } from '../../models/models';
   standalone: true,
   imports: [FormsModule, RouterLink],
   template: `
-    <div class="columns is-centered">
-      <div class="column is-6">
-        <div class="box">
-          <h1 class="title">
-            <span class="icon mr-2"><i class="fas fa-{{ isEdit ? 'edit' : 'plus' }}"></i></span>
+    <div class="flex justify-center">
+      <div class="w-full max-w-lg">
+        <div class="card">
+          <h1 class="page-title mb-6">
+            <i class="fas fa-{{ isEdit ? 'edit' : 'plus' }} text-green-600"></i>
             {{ isEdit ? 'Editar' : 'Nuevo' }} Estudiante
           </h1>
 
           @if (error) {
-            <div class="notification is-danger is-light">{{ error }}</div>
+            <div class="alert-danger">{{ error }}</div>
           }
 
-          <form (ngSubmit)="onSubmit()">
-            <div class="field">
-              <label class="label">Nombre</label>
-              <div class="control"><input class="input" type="text" name="first_name" [(ngModel)]="form.first_name" required /></div>
+          <form (ngSubmit)="onSubmit()" class="flex flex-col gap-4">
+            <div>
+              <label class="form-label">Nombre</label>
+              <input class="form-input" type="text" name="first_name" [(ngModel)]="form.first_name" required />
             </div>
-            <div class="field">
-              <label class="label">Apellido</label>
-              <div class="control"><input class="input" type="text" name="last_name" [(ngModel)]="form.last_name" required /></div>
+            <div>
+              <label class="form-label">Apellido</label>
+              <input class="form-input" type="text" name="last_name" [(ngModel)]="form.last_name" required />
             </div>
-            <div class="field">
-              <label class="label">Correo electrónico</label>
-              <div class="control has-icons-left">
-                <input class="input" type="email" name="email" [(ngModel)]="form.email" required />
-                <span class="icon is-left"><i class="fas fa-envelope"></i></span>
-              </div>
+            <div>
+              <label class="form-label">Correo electrónico</label>
+              <input class="form-input" type="email" name="email" [(ngModel)]="form.email" required />
             </div>
-            <div class="field">
-              <label class="label">Teléfono</label>
-              <div class="control has-icons-left">
-                <input class="input" type="text" name="phone" [(ngModel)]="form.phone" />
-                <span class="icon is-left"><i class="fas fa-phone"></i></span>
-              </div>
+            <div>
+              <label class="form-label">Teléfono</label>
+              <input class="form-input" type="text" name="phone" [(ngModel)]="form.phone" />
             </div>
 
-            <div class="buttons">
-              <button class="button is-success" type="submit" [disabled]="loading">
-                @if (loading) { <span class="icon"><i class="fas fa-spinner fa-spin"></i></span> }
-                <span>{{ isEdit ? 'Guardar' : 'Crear' }}</span>
+            <div class="flex gap-2 pt-2">
+              <button class="btn btn-success" type="submit" [disabled]="loading">
+                @if (loading) { <i class="fas fa-spinner fa-spin"></i> }
+                {{ isEdit ? 'Guardar' : 'Crear' }}
               </button>
-              <a class="button is-light" routerLink="/estudiantes">Cancelar</a>
+              <a class="btn btn-light" routerLink="/estudiantes">Cancelar</a>
             </div>
           </form>
         </div>

@@ -9,20 +9,17 @@ import { Grade } from '../../models/models';
   standalone: true,
   imports: [CommonModule, RouterLink],
   template: `
-    <h1 class="title">
-      <span class="icon mr-2"><i class="fas fa-star"></i></span>
-      Mis Calificaciones
-    </h1>
+    <h1 class="page-title mb-6"><i class="fas fa-star text-green-600"></i> Mis Calificaciones</h1>
 
     @if (mensaje) {
-      <div class="notification is-warning is-light">{{ mensaje }}</div>
+      <div class="alert-warning">{{ mensaje }}</div>
     }
 
     @if (loading) {
-      <div class="has-text-centered"><span class="icon"><i class="fas fa-spinner fa-spin fa-2x"></i></span></div>
+      <div class="text-center py-12 text-gray-400"><i class="fas fa-spinner fa-spin fa-2x"></i></div>
     } @else {
-      <div class="table-container">
-        <table class="table is-fullwidth is-striped is-hoverable">
+      <div class="card overflow-x-auto p-0">
+        <table class="data-table">
           <thead>
             <tr><th>Curso</th><th>Profesor</th><th>Calificación</th><th>Fecha</th><th></th></tr>
           </thead>
@@ -32,19 +29,19 @@ import { Grade } from '../../models/models';
                 <td>{{ g.course?.name }}</td>
                 <td>{{ g.course?.professor?.first_name }} {{ g.course?.professor?.last_name }}</td>
                 <td>
-                  <span class="tag is-medium" [class.is-success]="g.grade1 >= 60" [class.is-danger]="g.grade1 < 60">
+                  <span class="badge" [class.badge-pass]="g.grade1 >= 60" [class.badge-fail]="g.grade1 < 60">
                     {{ g.grade1 }}
                   </span>
                 </td>
                 <td>{{ g.date_assigned | date:'dd/MM/yyyy' }}</td>
                 <td>
-                  <a class="button is-small is-info" [routerLink]="['/calificaciones', g.id]">
-                    <span class="icon"><i class="fas fa-eye"></i></span>
+                  <a class="btn btn-info btn-sm" [routerLink]="['/calificaciones', g.id]">
+                    <i class="fas fa-eye"></i>
                   </a>
                 </td>
               </tr>
             } @empty {
-              <tr><td colspan="5" class="has-text-centered">No tienes calificaciones registradas.</td></tr>
+              <tr><td colspan="5" class="text-center text-gray-400 py-6">No tienes calificaciones registradas.</td></tr>
             }
           </tbody>
         </table>

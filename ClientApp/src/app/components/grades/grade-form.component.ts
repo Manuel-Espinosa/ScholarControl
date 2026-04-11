@@ -11,60 +11,50 @@ import { Grade, Student, Course } from '../../models/models';
   standalone: true,
   imports: [FormsModule, CommonModule, RouterLink],
   template: `
-    <div class="columns is-centered">
-      <div class="column is-6">
-        <div class="box">
-          <h1 class="title">
-            <span class="icon mr-2"><i class="fas fa-{{ isEdit ? 'edit' : 'plus' }}"></i></span>
+    <div class="flex justify-center">
+      <div class="w-full max-w-lg">
+        <div class="card">
+          <h1 class="page-title mb-6">
+            <i class="fas fa-{{ isEdit ? 'edit' : 'plus' }} text-green-600"></i>
             {{ isEdit ? 'Editar' : 'Nueva' }} Calificación
           </h1>
 
           @if (error) {
-            <div class="notification is-danger is-light">{{ error }}</div>
+            <div class="alert-danger">{{ error }}</div>
           }
 
-          <form (ngSubmit)="onSubmit()">
+          <form (ngSubmit)="onSubmit()" class="flex flex-col gap-4">
             @if (!isEdit) {
-              <div class="field">
-                <label class="label">Estudiante</label>
-                <div class="control">
-                  <div class="select is-fullwidth">
-                    <select name="student_id" [(ngModel)]="form.student_id" required>
-                      <option [ngValue]="undefined">-- Selecciona un estudiante --</option>
-                      @for (s of students; track s.id) {
-                        <option [ngValue]="s.id">{{ s.first_name }} {{ s.last_name }}</option>
-                      }
-                    </select>
-                  </div>
-                </div>
+              <div>
+                <label class="form-label">Estudiante</label>
+                <select class="form-input" name="student_id" [(ngModel)]="form.student_id" required>
+                  <option [ngValue]="undefined">-- Selecciona un estudiante --</option>
+                  @for (s of students; track s.id) {
+                    <option [ngValue]="s.id">{{ s.first_name }} {{ s.last_name }}</option>
+                  }
+                </select>
               </div>
-              <div class="field">
-                <label class="label">Curso</label>
-                <div class="control">
-                  <div class="select is-fullwidth">
-                    <select name="course_id" [(ngModel)]="form.course_id" required>
-                      <option [ngValue]="undefined">-- Selecciona un curso --</option>
-                      @for (c of courses; track c.id) {
-                        <option [ngValue]="c.id">{{ c.name }}</option>
-                      }
-                    </select>
-                  </div>
-                </div>
+              <div>
+                <label class="form-label">Curso</label>
+                <select class="form-input" name="course_id" [(ngModel)]="form.course_id" required>
+                  <option [ngValue]="undefined">-- Selecciona un curso --</option>
+                  @for (c of courses; track c.id) {
+                    <option [ngValue]="c.id">{{ c.name }}</option>
+                  }
+                </select>
               </div>
             }
-            <div class="field">
-              <label class="label">Calificación (0-100)</label>
-              <div class="control">
-                <input class="input" type="number" name="grade1" [(ngModel)]="form.grade1"
-                       min="0" max="100" required />
-              </div>
+            <div>
+              <label class="form-label">Calificación (0-100)</label>
+              <input class="form-input" type="number" name="grade1" [(ngModel)]="form.grade1"
+                     min="0" max="100" required />
             </div>
-            <div class="buttons">
-              <button class="button is-success" type="submit" [disabled]="loading">
-                @if (loading) { <span class="icon"><i class="fas fa-spinner fa-spin"></i></span> }
-                <span>{{ isEdit ? 'Guardar' : 'Crear' }}</span>
+            <div class="flex gap-2 pt-2">
+              <button class="btn btn-success" type="submit" [disabled]="loading">
+                @if (loading) { <i class="fas fa-spinner fa-spin"></i> }
+                {{ isEdit ? 'Guardar' : 'Crear' }}
               </button>
-              <a class="button is-light" routerLink="/calificaciones">Cancelar</a>
+              <a class="btn btn-light" routerLink="/calificaciones">Cancelar</a>
             </div>
           </form>
         </div>

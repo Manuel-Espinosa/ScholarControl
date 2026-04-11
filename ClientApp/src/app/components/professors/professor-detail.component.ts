@@ -10,46 +10,39 @@ import { Professor } from '../../models/models';
   imports: [CommonModule, RouterLink],
   template: `
     @if (loading) {
-      <div class="has-text-centered"><span class="icon"><i class="fas fa-spinner fa-spin fa-2x"></i></span></div>
+      <div class="text-center py-12 text-gray-400"><i class="fas fa-spinner fa-spin fa-2x"></i></div>
     } @else if (professor) {
-      <div class="level">
-        <div class="level-left">
-          <h1 class="title">
-            <span class="icon mr-2"><i class="fas fa-chalkboard-teacher"></i></span>
-            {{ professor.first_name }} {{ professor.last_name }}
-          </h1>
-        </div>
-        <div class="level-right">
-          <div class="buttons">
-            <a class="button is-warning" [routerLink]="['/profesores', professor.id, 'editar']">
-              <span class="icon"><i class="fas fa-edit"></i></span><span>Editar</span>
-            </a>
-            <a class="button is-light" routerLink="/profesores">
-              <span class="icon"><i class="fas fa-arrow-left"></i></span><span>Volver</span>
-            </a>
-          </div>
+      <div class="page-header">
+        <h1 class="page-title"><i class="fas fa-chalkboard-teacher text-green-600"></i> {{ professor.first_name }} {{ professor.last_name }}</h1>
+        <div class="flex gap-2">
+          <a class="btn btn-warning" [routerLink]="['/profesores', professor.id, 'editar']">
+            <i class="fas fa-edit"></i> Editar
+          </a>
+          <a class="btn btn-light" routerLink="/profesores">
+            <i class="fas fa-arrow-left"></i> Volver
+          </a>
         </div>
       </div>
 
-      <div class="columns">
-        <div class="column is-4">
-          <div class="box">
-            <p><strong><i class="fas fa-envelope mr-2"></i>Correo:</strong> {{ professor.email }}</p>
-            <p class="mt-2"><strong><i class="fas fa-phone mr-2"></i>Teléfono:</strong> {{ professor.phone || '—' }}</p>
-          </div>
+      <div class="grid md:grid-cols-3 gap-6">
+        <div class="card">
+          <p class="text-sm text-gray-700"><i class="fas fa-envelope mr-2 text-gray-400"></i><strong>Correo:</strong> {{ professor.email }}</p>
+          <p class="text-sm text-gray-700 mt-3"><i class="fas fa-phone mr-2 text-gray-400"></i><strong>Teléfono:</strong> {{ professor.phone || '—' }}</p>
         </div>
-        <div class="column">
-          <h2 class="subtitle"><strong>Cursos Asignados</strong></h2>
-          <table class="table is-fullwidth is-striped">
+        <div class="card md:col-span-2 p-0 overflow-x-auto">
+          <div class="px-6 py-4 border-b">
+            <h2 class="font-semibold text-gray-800">Cursos Asignados</h2>
+          </div>
+          <table class="data-table">
             <thead><tr><th>Nombre del Curso</th><th>Descripción</th></tr></thead>
             <tbody>
               @for (c of professor.courses; track c.id) {
                 <tr>
-                  <td><a [routerLink]="['/cursos', c.id]">{{ c.name }}</a></td>
+                  <td><a class="text-green-600 hover:underline" [routerLink]="['/cursos', c.id]">{{ c.name }}</a></td>
                   <td>{{ c.description || '—' }}</td>
                 </tr>
               } @empty {
-                <tr><td colspan="2" class="has-text-centered">Sin cursos asignados.</td></tr>
+                <tr><td colspan="2" class="text-center text-gray-400 py-4">Sin cursos asignados.</td></tr>
               }
             </tbody>
           </table>

@@ -12,50 +12,44 @@ import { Course, Professor } from '../../models/models';
   standalone: true,
   imports: [FormsModule, CommonModule, RouterLink],
   template: `
-    <div class="columns is-centered">
-      <div class="column is-6">
-        <div class="box">
-          <h1 class="title">
-            <span class="icon mr-2"><i class="fas fa-{{ isEdit ? 'edit' : 'plus' }}"></i></span>
+    <div class="flex justify-center">
+      <div class="w-full max-w-lg">
+        <div class="card">
+          <h1 class="page-title mb-6">
+            <i class="fas fa-{{ isEdit ? 'edit' : 'plus' }} text-green-600"></i>
             {{ isEdit ? 'Editar' : 'Nuevo' }} Curso
           </h1>
 
           @if (error) {
-            <div class="notification is-danger is-light">{{ error }}</div>
+            <div class="alert-danger">{{ error }}</div>
           }
 
-          <form (ngSubmit)="onSubmit()">
-            <div class="field">
-              <label class="label">Nombre del Curso</label>
-              <div class="control"><input class="input" type="text" name="name" [(ngModel)]="form.name" required /></div>
+          <form (ngSubmit)="onSubmit()" class="flex flex-col gap-4">
+            <div>
+              <label class="form-label">Nombre del Curso</label>
+              <input class="form-input" type="text" name="name" [(ngModel)]="form.name" required />
             </div>
-            <div class="field">
-              <label class="label">Descripción</label>
-              <div class="control">
-                <textarea class="textarea" name="description" [(ngModel)]="form.description"></textarea>
-              </div>
+            <div>
+              <label class="form-label">Descripción</label>
+              <textarea class="form-input" name="description" [(ngModel)]="form.description" rows="3"></textarea>
             </div>
             @if (auth.hasRole('Admin')) {
-              <div class="field">
-                <label class="label">Profesor</label>
-                <div class="control">
-                  <div class="select is-fullwidth">
-                    <select name="professor_id" [(ngModel)]="form.professor_id" required>
-                      <option [ngValue]="undefined">-- Selecciona un profesor --</option>
-                      @for (p of professors; track p.id) {
-                        <option [ngValue]="p.id">{{ p.first_name }} {{ p.last_name }}</option>
-                      }
-                    </select>
-                  </div>
-                </div>
+              <div>
+                <label class="form-label">Profesor</label>
+                <select class="form-input" name="professor_id" [(ngModel)]="form.professor_id" required>
+                  <option [ngValue]="undefined">-- Selecciona un profesor --</option>
+                  @for (p of professors; track p.id) {
+                    <option [ngValue]="p.id">{{ p.first_name }} {{ p.last_name }}</option>
+                  }
+                </select>
               </div>
             }
-            <div class="buttons">
-              <button class="button is-success" type="submit" [disabled]="loading">
-                @if (loading) { <span class="icon"><i class="fas fa-spinner fa-spin"></i></span> }
-                <span>{{ isEdit ? 'Guardar' : 'Crear' }}</span>
+            <div class="flex gap-2 pt-2">
+              <button class="btn btn-success" type="submit" [disabled]="loading">
+                @if (loading) { <i class="fas fa-spinner fa-spin"></i> }
+                {{ isEdit ? 'Guardar' : 'Crear' }}
               </button>
-              <a class="button is-light" [routerLink]="auth.hasRole('Admin') ? '/cursos' : '/mis-cursos'">Cancelar</a>
+              <a class="btn btn-light" [routerLink]="auth.hasRole('Admin') ? '/cursos' : '/mis-cursos'">Cancelar</a>
             </div>
           </form>
         </div>
